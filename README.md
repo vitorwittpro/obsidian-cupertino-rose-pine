@@ -1,191 +1,73 @@
-<div align="center">
+# Cupertino Rosé Pine
 
-![](img/hero.png)
+Fork de [Cupertino, de svnaxis](https://github.com/svnaxis/obsidian-cupertino), com as cores de [Rosé Pine Minimal, de olivertedwards](https://github.com/olivertedwards/rose-pine-obsidian).
 
-### Crafted for the way you think.
+Preserva tipografia, tamanhos, espaçamentos, formas, navegação, animações, componentes, opções e adaptação por plataforma do Cupertino. O modo escuro usa Rosé Pine Main e o claro usa Dawn. Este fork tem versionamento próprio, começando em **1.0.0**, sobre Cupertino **4.1.2**. Exige **Obsidian 1.14.0 ou superior**, conforme o manifest original.
 
-_Best Theme of [Obsidian Gems of the Year 2024](https://obsidian.md/blog/2024-goty-winners/)_
+## Instalação local
 
-<a href="https://community.obsidian.md/themes/cupertino"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Add%20to%20Obsidian.svg?size=default&amp;theme=violet&amp;mode=dark&amp;logo=obsidian"><img alt="badge" src="https://shieldcn.dev/badge/Add%20to%20Obsidian.svg?size=default&amp;theme=violet&amp;mode=light&amp;logo=obsidian"></picture></a>
-<a href="https://buymeacoffee.com/svnaxis"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Buy%20me%20a%20coffee.svg?size=default&amp;theme=amber&amp;mode=dark&amp;logo=buymeacoffee"><img alt="badge" src="https://shieldcn.dev/badge/Buy%20me%20a%20coffee.svg?size=default&amp;theme=amber&amp;mode=light&amp;logo=buymeacoffee"></picture></a>
-<a href="https://wikipedia.org/wiki/Taiwan"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Made%20in-Taiwan.svg?variant=secondary&amp;size=default&amp;mode=dark&amp;logo=ri%3AFaHeart&amp;labelGap=3"><img alt="badge" src="https://shieldcn.dev/badge/Made%20in-Taiwan.svg?variant=secondary&amp;size=default&amp;mode=light&amp;logo=ri%3AFaHeart&amp;labelGap=3"></picture></a>
+1. Baixe `theme.css` e `manifest.json` da branch [`feat/rose-pine`](https://github.com/vitorwittpro/obsidian-cupertino-rose-pine/tree/feat/rose-pine), ou use o pacote ZIP fornecido com este fork.
+2. Crie a pasta `.obsidian/themes/Cupertino Rosé Pine/` dentro do vault escolhido e copie os dois arquivos para ela. No ZIP, essa pasta já está pronta. Mantenha também `LICENSE.txt` e `LICENSE-Rose-Pine.txt` na pasta ao redistribuir.
+3. No Obsidian, abra **Configurações → Aparência → Temas** e selecione **Cupertino Rosé Pine**. Reabra o Obsidian caso o nome ainda não apareça.
+4. Escolha o modo claro ou escuro em Aparência. No mobile, transfira a mesma pasta para o diretório de configuração do vault no dispositivo e selecione o tema.
 
-</div>
+Este fork ainda não está no catálogo de temas comunitários. Atualize manualmente os dois arquivos após novas alterações. Nenhum vault é modificado por scripts deste repositório.
 
-## Overview
+## O que mudou
 
-### Fresh. Familiar. Focused.
+- Fundos: editor em `surface`, interface em `base`, superfícies elevadas e hover em `overlay`, bordas e separadores em `highlight-med`.
+- Texto principal em `text`, secundário em `subtle` e discreto em `muted`.
+- H1–H6 seguem exatamente a ordem de Rosé Pine Minimal: **love, gold, rose, iris, pine, foam**. Tamanhos e pesos permanecem os do Cupertino.
+- Links e controles usam pine; seleção usa iris e destaques usam gold com transparência. Cores semânticas, ícones, tabelas, código e callouts seguem a mesma paleta.
+- Vidro, sombras e superfícies do Cupertino mantêm geometria, opacidades, gradientes e blur, com tons Rosé Pine. Preto/branco em máscaras e SVGs usados como máscaras foram preservados: controlam recorte/alpha, não a cor exibida.
+- As regras específicas de macOS, iOS/iPad, Windows, Linux e Android foram adaptadas na origem; não há uma folha de sobrescritas colada ao final do CSS.
+- O callout do macOS agora interpreta corretamente a lista RGB usada pelo Obsidian antes de criar cores HSL relativas.
 
-**Feels right at home.** Clean typography, refined spacing, and native-inspired components make Cupertino feel like it belongs on any device.
+As opções do Cupertino continuam disponíveis no Style Settings; o identificador `cupertino` foi mantido para preservar preferências existentes. **Dynamic color** no Android e **Tinted sidebar** são opções deliberadas de recoloração: podem alterar a aparência da paleta quando ativadas. Para a referência Rosé Pine exata, deixe essas opções desativadas. CSS snippets, plugins e configurações de cor do usuário também podem interferir.
 
-![](img/adaptive.png)
+## Fontes e build
 
-**Built for mobile.** Everything is redesigned for touch. One-hand reachability, comfortable spacing, and intuitive layout make your vault feel right in your pocket.
+O upstream contém Sass em `src/`, com `src/theme.scss` como entrada e `theme.css` compilado na raiz. Não havia `package.json`, comando de build documentado nem testes; as Actions existentes cuidavam apenas de releases por tags e conferência de versões em issues. Este fork adiciona ferramentas locais com versões fixadas e lockfile:
 
-![](img/mobile.png)
+```sh
+npm ci
+npm run build
+npm test
+```
 
-## Philosophy
+Use Node.js 22.12+ e npm. `npm run build` compila Sass expandido sem sourcemap; edite os arquivos em `src/`, não `theme.css` diretamente. `npm test`/`npm run check` verificam o build reproduzível, manifest, licenças e preservação das declarações que não tratam de cores, comparando com a revisão upstream registrada no teste.
 
-### Less is more.
+- `src/color-schemes/rose-pine.scss`: tokens Main/Dawn e associação às funções do Obsidian.
+- `src/app/root.scss`: variáveis existentes de cores, sintaxe, fundos e sombras.
+- `src/app/colorist.scss`: paletas por plataforma; geração dinâmica preservada como opção explícita, sem substituir a paleta padrão.
+- `src/color-schemes/adwaita.scss`: associação da interface Linux à paleta.
+- `src/elements/`: componentes e transparência por plataforma.
+- `src/editor/callout.scss`: correção da interpretação RGB dos callouts.
 
-Cupertino exists because great tools should just work. No rabbit holes. No endless tweaking. Just a beautiful, distraction-free place to think and write.
+Veja a [análise da cascata e validação](docs/VALIDACAO.md). As funcionalidades herdadas estão no [README original do Cupertino](README-Cupertino.md).
 
-- **Fewer plugins**
+## Incorporar atualizações do Cupertino
 
-  Everything you need is here without plugins. Cupertino is complete the moment you install it.
+O clone de trabalho foi criado em `~/GitHub/vitorhugowitt/obsidian-cupertino-rose-pine`. `origin` aponta para o fork; `upstream`, para svnaxis. A branch de personalização é `feat/rose-pine`; `main` permanece como base original.
 
-- **Fewer customizations**
+```sh
+git switch feat/rose-pine
+git fetch upstream
+git merge upstream/main
+npm ci
+npm run build
+npm test
+```
 
-  Every option is an invitation to procrastinate. Cupertino keeps choices intentionally minimal so you stay in flow.
+Resolva conflitos nos fontes Sass preservando as mudanças de layout do upstream e as associações de cores deste fork. Revise novas cores literais e seletores por plataforma, especialmente `colorist.scss`, `root.scss`, `elements/` e `color-schemes/adwaita.scss`. Confira se surgiram novas variáveis, novos componentes ou aumento do `minAppVersion`. Recompile e confira claro/escuro no Obsidian desktop e mobile antes de atualizar os arquivos instalados.
 
-- **Less visual noise**
+O teste estrutural está fixado no commit base original. Depois de uma atualização intencional de layout do upstream, revise o diff e atualize a constante `base` em `scripts/check.mjs` para o novo commit upstream incorporado. Não atualize essa referência apenas para ocultar uma falha. Registre a revisão base e a versão em `docs/VALIDACAO.md`, sincronize a versão própria em `manifest.json`, `package.json`, `package-lock.json` e `versions.json`, faça commit e push somente para o fork. Não é necessário abrir PR no original ou criar releases.
 
-  Low-priority UI elements step back automatically. What remains is what matters.
+## Créditos e licenças
 
-## Plugins
+- **Cupertino**: Alexis C / [svnaxis](https://github.com/svnaxis), MIT — [LICENSE.txt](LICENSE.txt).
+- **Rosé Pine**: paleta original, copyright 2026 Rosé Pine.
+- **Rosé Pine Minimal para Obsidian**: [Oliver T. Edwards / olivertedwards](https://github.com/olivertedwards), MIT — [LICENSE-Rose-Pine.txt](LICENSE-Rose-Pine.txt).
+- Personalização deste fork: [vitorwittpro](https://github.com/vitorwittpro).
 
-Cupertino works beautifully on its own. These plugins let you fine-tune the experience if you'd like.
-
-### [Style Settings](https://community.obsidian.md/plugins/obsidian-style-settings)
-
-Enable focus view, hover sidebars. Or disable active line highlight, centered tabs, and compact status bar, and more.
-
-### [Pseudo Mica](https://community.obsidian.md/plugins/pseudo-mica)
-
-Bring translucent window effects to Windows and macOS for an even more native feel.
-
-## Features
-
-Cupertino supports all filter and helper classes from [Minimal](https://github.com/kepano/obsidian-minimal).
-
-### Banner
-
-| Class                   | Description                                                                                 |
-| :---------------------- | :------------------------------------------------------------------------------------------ |
-| `banner`                | Add at the end of the image link, e.g. `![[image.jpeg\|banner]]`                            |
-| `banner-fade`           | Add faded edge to the banner (requires `banner`)                                            |
-| `banner-icon`           | Add an emoji or letter as note icon using callout, e.g. `> [!banner-icon] 👋`               |
-| `banner-title`          | Moves inline title next to the icon (requires `banner-icon`)                                |
-| `y0`, `y5`... to `y100` | Adjust the vertical position of the banner (requires `banner`), from 0 to 100 in steps of 5 |
-
-### [Block width](https://minimal.guide/features/block-width)
-
-| Class                                  | Description                           |
-| :------------------------------------- | :------------------------------------ |
-| `wide`                                 | Entire note uses wide line width      |
-| `max`                                  | Entire note uses max line width       |
-| `table-100`, `bases-100`, `img-100`    | Fill 100% of the pane width           |
-| `table-max`, `bases-max`, `img-max`    | Fill the max line width (default 90%) |
-| `table-wide`, `bases-wide`, `img-wide` | Fill the wide line width              |
-
-### [Cards](https://minimal.guide/Block+types/Cards)
-
-| Class                 | Description                                      |
-| :-------------------- | :----------------------------------------------- |
-| `cards` (required)    | Set all Dataview tables to card layout           |
-| `list-cards`          | Set all bullet lists to card layout              |
-| `cards-align-bottom`  | Align the last element of a card to the bottom   |
-| `cards-cover`         | Images are resized to fill the defined space     |
-| `cards-16-9`          | Fit images in cards to 16:9 ratio                |
-| `cards-1-1`           | Fit images in cards to 1:1 ratio (square)        |
-| `cards-2-1`           | Fit images in cards to 2:1 ratio                 |
-| `cards-2-3`           | Fit images in cards to 2:3 ratio                 |
-| `cards-cols-1` to `8` | Force a specific number of columns (from 1 to 8) |
-
-### Embeds
-
-| Class              | Description              |
-| :----------------- | :----------------------- |
-| `embed-strict`     | Remove embed background  |
-| `embed-hide-title` | Hide embedded file title |
-
-### [Image filters](https://minimal.guide/images#Image+filters)
-
-Add at the end of the image link, e.g. `![[image.jpeg#invert]]`
-
-| Filter       | Description                                                                        |
-| :----------- | :--------------------------------------------------------------------------------- |
-| `#blend`     | Blend image into background                                                        |
-| `#invert`    | Invert images in dark mode — ideal for charts and handwriting on light backgrounds |
-| `#invertW`   | Invert images in light mode — ideal for charts and handwriting on dark backgrounds |
-| `#circle`    | Crop image to a circle                                                             |
-| `#outline`   | Add outline around image                                                           |
-| `#interface` | Add drop shadow behind image                                                       |
-
-### [Image grids](https://minimal.guide/Block+types/Image+grids)
-
-| Class      | Description          |
-| :--------- | :------------------- |
-| `img-grid` | Activate image grids |
-
-### [Tables](https://minimal.guide/tables)
-
-| Class           | Description                                         |
-| :-------------- | :-------------------------------------------------- |
-| `table-nowrap`  | Disable line wrapping in table cells                |
-| `table-wrap`    | Force line wrapping in table cells                  |
-| `table-center`  | Center small tables narrower than line width        |
-| `table-numbers` | Add row numbers to tables                           |
-| `table-tabular` | Use tabular figures in tables                       |
-| `table-small`   | Use small font size in tables                       |
-| `table-tiny`    | Use tiny font size in tables                        |
-| `table-lines`   | Add borders around all table cells                  |
-| `row-lines`     | Add borders between table rows                      |
-| `col-lines`     | Add borders between table columns                   |
-| `row-alt`       | Add striped background to alternating table rows    |
-| `col-alt`       | Add striped background to alternating table columns |
-| `row-hover`     | Highlight rows on hover                             |
-
-### [Bases](https://minimal.guide/tables)
-
-| Class           | Description                                                    |
-| :-------------- | :------------------------------------------------------------- |
-| `bases-row-alt` | Add striped background to alternating Bases table view rows    |
-| `bases-col-alt` | Add striped background to alternating Bases table view columns |
-| `bases-plain`   | Hide embedded Bases toolbar                                    |
-
-### [Alternate checkboxes](https://github.com/damiankorcz/Alternative-Checkboxes-Reference-Set)
-
-![](img/checkbox.png)
-
-| Syntax  | Description |
-| ------- | ----------- |
-| `- [ ]` | To-do       |
-| `- [/]` | Incomplete  |
-| `- [x]` | Done        |
-| `- [-]` | Canceled    |
-| `- [>]` | Forwarded   |
-| `- [<]` | Scheduling  |
-| `- [?]` | Question    |
-| `- [!]` | Important   |
-| `- [*]` | Star        |
-| `- ["]` | Quote       |
-| `- [l]` | Location    |
-| `- [b]` | Bookmark    |
-| `- [i]` | Information |
-| `- [S]` | Savings     |
-| `- [I]` | Idea        |
-| `- [p]` | Pros        |
-| `- [c]` | Cons        |
-| `- [f]` | Fire        |
-| `- [k]` | Key         |
-| `- [w]` | Win         |
-| `- [u]` | Up          |
-| `- [d]` | Down        |
-| `- [+]` | Add         |
-| `- [B]` | Brainstorm  |
-| `- [a]` | Alarm       |
-| `- [n]` | Note        |
-| `- [R]` | Review      |
-| `- [t]` | Time        |
-| `- [P]` | Phone       |
-| `- [L]` | Love        |
-
-## Credits
-
-- [**Yushan Main East Peak** by Huang Chung Yu](https://commons.wikimedia.org/wiki/File:Yushan_main_east_peak%2BHuang_Chung_Yu%E9%BB%83%E4%B8%AD%E4%BD%91%2B9030.png) - Yushan background
-- [**Minimal** by kepano](https://github.com/kepano/obsidian-minimal) ([Donate](https://www.buymeacoffee.com/kepano)) - Dataview cards, image filters, table helper classes
-
-## License
-
-Cupertino is licensed under the [MIT license](LICENSE).
+Os créditos herdados do Cupertino, incluindo Minimal de kepano, permanecem no README original. Os avisos das duas licenças acompanham os arquivos instaláveis e o cabeçalho do CSS identifica os projetos de origem.

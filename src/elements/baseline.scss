@@ -32,7 +32,7 @@ body {
   --dropdown-padding-start: var(--font-ui-small);
 
   // Toggle & Slider
-  --toggle-thumb-color: #fff;
+  --toggle-thumb-color: var(--rp-shine);
   --toggle-border-width: 2px;
   --toggle-s-border-width: var(--toggle-border-width);
   --toggle-s-thumb-height: var(--toggle-thumb-height);

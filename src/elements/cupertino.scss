@@ -19,41 +19,41 @@ body:is(.mod-macos, .adaptive-mode-off) {
   --shadow-extra: 0 0 transparent;
 
   &.theme-light {
-    --blur-background: hsl(0 0% 95% / 0.5);
+    --blur-background: hsl(from var(--rp-overlay) h s l / 0.5);
     --raised-background: linear-gradient(
       to bottom,
-      color-mix(in oklch, var(--blur-background), white 25%),
+      color-mix(in oklch, var(--blur-background), var(--rp-shine) 25%),
       var(--blur-background) 25%,
       var(--blur-background) 50%,
-      color-mix(in oklch, var(--blur-background), white 25%)
+      color-mix(in oklch, var(--blur-background), var(--rp-shine) 25%)
     );
 
     --shadow-edges:
-      var(--shadow-extra), 0 0 0 0.5pt hsl(0 0% 0% / 0.075), -1px 0 0 -0.5pt hsl(0 0% 0% / 0.3), 1px 0 0 -0.5pt hsl(0 0% 0% / 0.3),
-      inset 0 1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.5), inset 0 -1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.5) !important;
-    --shadow-xs: var(--shadow-edges), 0 2px 8px hsl(0 0% 0% / 0.035);
-    --shadow-s: var(--shadow-edges), 0 8px 48px 0 hsl(0 0% 0% / 0.25);
-    --shadow-l: var(--shadow-edges), 0 18px 54px 0 hsl(0 0% 0% / 0.35);
-    --shadow-surface: var(--shadow-edges), 0 4px 24px hsl(0 0% 0% / 0.05);
+      var(--shadow-extra), 0 0 0 0.5pt hsl(from var(--rp-shadow) h s l / 0.075), -1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.3), 1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.3),
+      inset 0 1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.5), inset 0 -1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.5) !important;
+    --shadow-xs: var(--shadow-edges), 0 2px 8px hsl(from var(--rp-shadow) h s l / 0.035);
+    --shadow-s: var(--shadow-edges), 0 8px 48px 0 hsl(from var(--rp-shadow) h s l / 0.25);
+    --shadow-l: var(--shadow-edges), 0 18px 54px 0 hsl(from var(--rp-shadow) h s l / 0.35);
+    --shadow-surface: var(--shadow-edges), 0 4px 24px hsl(from var(--rp-shadow) h s l / 0.05);
   }
 
   &.theme-dark {
-    --blur-background: hsl(0 0% 20% / 0.5);
+    --blur-background: hsl(from var(--rp-overlay) h s l / 0.5);
     --raised-background: linear-gradient(
       to bottom,
-      color-mix(in oklch, var(--blur-background), white 3.5%),
+      color-mix(in oklch, var(--blur-background), var(--rp-shine) 3.5%),
       var(--blur-background) 25%,
       var(--blur-background) 75%,
-      color-mix(in oklch, var(--blur-background), white 3.5%)
+      color-mix(in oklch, var(--blur-background), var(--rp-shine) 3.5%)
     );
 
     --shadow-edges:
-      var(--shadow-extra), 0 0 0 0.5pt hsl(0 0% 0% / 0.07), -1px 0 0 -0.5pt hsl(0 0% 0% / 0.15), 1px 0 0 -0.5pt hsl(0 0% 0% / 0.15),
-      inset 0px 1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.25), inset 0px -1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.25) !important;
+      var(--shadow-extra), 0 0 0 0.5pt hsl(from var(--rp-shadow) h s l / 0.07), -1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.15), 1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.15),
+      inset 0px 1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.25), inset 0px -1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.25) !important;
     --shadow-xs: var(--shadow-edges);
-    --shadow-s: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.1), var(--shadow-edges), 0 8px 48px 0 hsl(0 0% 0% / 0.45);
-    --shadow-l: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.1), var(--shadow-edges), 0 18px 54px 0 hsl(0 0% 0% / 0.57), 0 0 1px 0 hsl(0 0% 0% / 0.8);
-    --shadow-surface: var(--shadow-edges), inset 0 0 1px 1px hsl(0 0% 100% / 0.05), 0 8px 16px hsl(0 0% 0% / 0.2);
+    --shadow-s: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.1), var(--shadow-edges), 0 8px 48px 0 hsl(from var(--rp-shadow) h s l / 0.45);
+    --shadow-l: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.1), var(--shadow-edges), 0 18px 54px 0 hsl(from var(--rp-shadow) h s l / 0.57), 0 0 1px 0 hsl(from var(--rp-shadow) h s l / 0.8);
+    --shadow-surface: var(--shadow-edges), inset 0 0 1px 1px hsl(from var(--rp-shine) h s l / 0.05), 0 8px 16px hsl(from var(--rp-shadow) h s l / 0.2);
   }
 
   &:not(.is-mobile) {
@@ -64,10 +64,10 @@ body:is(.mod-macos, .adaptive-mode-off) {
     --blur-radius-l: calc(14px * var(--blur-modifier));
 
     &.theme-light {
-      --shadow-extra: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.25);
+      --shadow-extra: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.25);
     }
     &.theme-dark {
-      --shadow-extra: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.05);
+      --shadow-extra: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.05);
     }
   }
 
@@ -123,7 +123,7 @@ body:is(.mod-macos, .adaptive-mode-off) {
   --slider-thumb-height: 16px;
   --slider-thumb-width: 20px;
   --slider-thumb-radius: var(--toggle-thumb-radius);
-  --slider-thumb-shadow: 0 1px 4px hsl(0 0% 0% / 0.07), 0 1px 8px hsl(0 0% 0% / 0.07);
+  --slider-thumb-shadow: 0 1px 4px hsl(from var(--rp-shadow) h s l / 0.07), 0 1px 8px hsl(from var(--rp-shadow) h s l / 0.07);
   --slider-track-height: 6px;
   --slider-track-background: var(--background-modifier-border-hover);
 
@@ -135,10 +135,10 @@ body:is(.mod-macos, .adaptive-mode-off) {
 
   input[type="range"]:where(:not(:disabled))::-webkit-slider-thumb:active {
     box-shadow:
-      0 0 0 1px hsl(0 0% 0% / 0.15),
-      inset 0 0 1px 1px hsl(0 0% 100% / 0.35),
-      0 4px 8px -4px hsl(0 0% 100% / 0.5),
-      0 8px 8px hsl(0 0% 0% / 0.075);
+      0 0 0 1px hsl(from var(--rp-shadow) h s l / 0.15),
+      inset 0 0 1px 1px hsl(from var(--rp-shine) h s l / 0.35),
+      0 4px 8px -4px hsl(from var(--rp-shine) h s l / 0.5),
+      0 8px 8px hsl(from var(--rp-shadow) h s l / 0.075);
     background: none;
     scale: 1.25;
   }
@@ -165,10 +165,10 @@ body:is(.mod-macos, .adaptive-mode-off) {
   }
   .checkbox-container:where(:not(.is-disabled)):active:after {
     box-shadow:
-      0 0 0 1px hsl(0 0% 0% / 0.15),
-      inset 0 0 1px 1px hsl(0 0% 100% / 0.35),
-      0 4px 8px -4px hsl(0 0% 100% / 0.5),
-      0 8px 8px hsl(0 0% 0% / 0.075);
+      0 0 0 1px hsl(from var(--rp-shadow) h s l / 0.15),
+      inset 0 0 1px 1px hsl(from var(--rp-shine) h s l / 0.35),
+      0 4px 8px -4px hsl(from var(--rp-shine) h s l / 0.5),
+      0 8px 8px hsl(from var(--rp-shadow) h s l / 0.075);
     background-color: transparent;
     left: calc(var(--toggle-border-width) * -2) !important;
   }

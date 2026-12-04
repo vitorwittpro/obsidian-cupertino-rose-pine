@@ -1,0 +1,24 @@
+{
+  "name": "obsidian-cupertino-rose-pine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cupertino layout with Rosé Pine Main and Dawn colors for Obsidian",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run check",
+    "test:e2e": "node scripts/visual-check.mjs",
+    "test:fixture": "node scripts/browser-fixture.mjs",
+    "preview": "node scripts/serve-preview.mjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "playwright": "1.65.2",
+    "postcss": "8.5.34",
+    "sass": "1.108.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

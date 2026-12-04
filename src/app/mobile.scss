@@ -62,8 +62,8 @@ body.is-mobile {
     --menu-divider-color: var(--background-modifier-hover);
     --mobile-sidebar-background: var(--background-secondary);
     --modal-background: var(--background-primary);
-    --interactive-normal: color-mix(in srgb, var(--background-primary), white 5%);
-    --interactive-hover: color-mix(in srgb, var(--interactive-normal), black 5%);
+    --interactive-normal: color-mix(in srgb, var(--background-primary), var(--rp-shine) 5%);
+    --interactive-hover: color-mix(in srgb, var(--interactive-normal), var(--rp-shadow) 5%);
   }
 
   // Non-Liquid Glass
@@ -323,21 +323,21 @@ body.is-phone {
     // cubic-bezier(0.4, 0, 0.6, 1)
     mask: linear-gradient(
       to top,
-      hsl(0 0 0 / 0) 0px,
-      hsl(0 0 0 / 0.013) 5px,
-      hsl(0 0 0 / 0.049) 10px,
-      hsl(0 0 0 / 0.104) 14px,
-      hsl(0 0 0 / 0.175) 18px,
-      hsl(0 0 0 / 0.259) 22px,
-      hsl(0 0 0 / 0.352) 26px,
-      hsl(0 0 0 / 0.45) 30px,
-      hsl(0 0 0 / 0.55) 34px,
-      hsl(0 0 0 / 0.648) 38px,
-      hsl(0 0 0 / 0.741) 42px,
-      hsl(0 0 0 / 0.825) 46px,
-      hsl(0 0 0 / 0.896) 50px,
-      hsl(0 0 0 / 0.951) 54px,
-      hsl(0 0 0 / 0.987) 59px,
+      hsl(0 0% 0% / 0) 0px,
+      hsl(0 0% 0% / 0.013) 5px,
+      hsl(0 0% 0% / 0.049) 10px,
+      hsl(0 0% 0% / 0.104) 14px,
+      hsl(0 0% 0% / 0.175) 18px,
+      hsl(0 0% 0% / 0.259) 22px,
+      hsl(0 0% 0% / 0.352) 26px,
+      hsl(0 0% 0% / 0.45) 30px,
+      hsl(0 0% 0% / 0.55) 34px,
+      hsl(0 0% 0% / 0.648) 38px,
+      hsl(0 0% 0% / 0.741) 42px,
+      hsl(0 0% 0% / 0.825) 46px,
+      hsl(0 0% 0% / 0.896) 50px,
+      hsl(0 0% 0% / 0.951) 54px,
+      hsl(0 0% 0% / 0.987) 59px,
       hsl(0, 0%, 0%) 64px,
       black calc(100% - 16px),
       transparent

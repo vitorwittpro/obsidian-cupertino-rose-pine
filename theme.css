@@ -1,4 +1,144 @@
 @charset "UTF-8";
+/*! Cupertino Rosé Pine — MIT
+ * Cupertino: Copyright (c) 2026 svnaxis
+ * Rosé Pine palette: Copyright (c) 2026 Rosé Pine
+ * Obsidian palette adaptation: Copyright (c) 2026 Oliver T. Edwards
+ * See LICENSE.txt and LICENSE-Rose-Pine.txt.
+ */
+.theme-light {
+  /* Rosé Pine Dawn */
+  --rp-base: #faf4ed;
+  --rp-surface: #fffaf3;
+  --rp-overlay: #f2e9e1;
+  --rp-muted: #9893a5;
+  --rp-subtle: #797593;
+  --rp-text: #575279;
+  --rp-love: #b4637a;
+  --rp-gold: #ea9d34;
+  --rp-rose: #d7827e;
+  --rp-pine: #286983;
+  --rp-foam: #56949f;
+  --rp-iris: #907aa9;
+  --rp-highlight-low: #f4ede8;
+  --rp-highlight-med: #dfdad9;
+  --rp-highlight-high: #cecacd;
+  --rp-rgb-love: 180, 99, 122;
+  --rp-rgb-gold: 234, 157, 52;
+  --rp-rgb-rose: 215, 130, 126;
+  --rp-rgb-pine: 40, 105, 131;
+  --rp-rgb-foam: 86, 148, 159;
+  --rp-rgb-iris: 144, 122, 169;
+  --accent-h: 197;
+  --accent-s: 53%;
+  --accent-l: 34%;
+  --rp-rgb-subtle: 121, 117, 147;
+  --rp-rgb-base: 250, 244, 237;
+  --rp-rgb-text: 87, 82, 121;
+  --rp-shadow: #191724;
+  --rp-shine: #fffaf3;
+}
+
+.theme-dark {
+  /* Rosé Pine */
+  --rp-base: #191724;
+  --rp-surface: #1f1d2e;
+  --rp-overlay: #26233a;
+  --rp-muted: #6e6a86;
+  --rp-subtle: #908caa;
+  --rp-text: #e0def4;
+  --rp-love: #eb6f92;
+  --rp-gold: #f6c177;
+  --rp-rose: #ebbcba;
+  --rp-pine: #31748f;
+  --rp-foam: #9ccfd8;
+  --rp-iris: #c4a7e7;
+  --rp-highlight-low: #21202e;
+  --rp-highlight-med: #403d52;
+  --rp-highlight-high: #524f67;
+  --rp-rgb-love: 235, 111, 146;
+  --rp-rgb-gold: 246, 193, 119;
+  --rp-rgb-rose: 235, 188, 186;
+  --rp-rgb-pine: 49, 116, 143;
+  --rp-rgb-foam: 156, 207, 216;
+  --rp-rgb-iris: 196, 167, 231;
+  --accent-h: 197;
+  --accent-s: 49%;
+  --accent-l: 38%;
+  --rp-rgb-subtle: 144, 140, 170;
+  --rp-rgb-base: 25, 23, 36;
+  --rp-rgb-text: 224, 222, 244;
+  --rp-shadow: #191724;
+  --rp-shine: #fffaf3;
+}
+
+body.theme-light,
+body.theme-dark,
+body.is-mobile.theme-light,
+body.is-mobile.theme-dark {
+  --background-primary: var(--color-base-00);
+  --background-primary-alt: var(--color-base-10);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-25);
+  --background-modifier-hover: var(--rp-overlay);
+  --background-modifier-active-hover: rgba(var(--rp-rgb-pine), 0.15);
+  --background-modifier-border: var(--rp-highlight-med);
+  --background-modifier-border-hover: var(--rp-highlight-high);
+  --background-modifier-border-focus: var(--rp-pine);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-60);
+  --text-faint: var(--color-base-50);
+  --text-error: var(--rp-love);
+  --text-success: var(--rp-foam);
+  --text-warning: var(--rp-gold);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent-1);
+  --color-accent: var(--rp-pine);
+  --color-accent-1: color-mix(in srgb, var(--rp-pine), var(--rp-shadow) 10%);
+  --color-accent-2: color-mix(in srgb, var(--rp-pine), var(--rp-shadow) 20%);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --text-on-accent: var(--rp-shine);
+  --text-on-accent-inverted: var(--rp-shadow);
+  --mono-rgb-0: var(--rp-rgb-base);
+  --mono-rgb-100: var(--rp-rgb-text);
+  --mono-0: var(--rp-base);
+  --mono-100: var(--rp-text);
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--link-color);
+  --link-external-color-hover: var(--link-color-hover);
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--text-normal);
+  --icon-color-active: var(--text-accent);
+  --icon-color-focused: var(--text-normal);
+  --text-selection: rgba(var(--rp-rgb-iris), 0.25);
+  --text-highlight-bg: rgba(var(--rp-rgb-gold), 0.25);
+  --text-highlight-bg-active: rgba(var(--rp-rgb-gold), 0.4);
+  --h1-color: var(--rp-love);
+  --h2-color: var(--rp-gold);
+  --h3-color: var(--rp-rose);
+  --h4-color: var(--rp-iris);
+  --h5-color: var(--rp-pine);
+  --h6-color: var(--rp-foam);
+  --table-border-color: var(--rp-highlight-med);
+  --bases-embed-border-color: var(--rp-highlight-med);
+  --hr-color: var(--rp-highlight-med);
+  --code-background: var(--rp-base);
+  --callout-default: var(--rp-rgb-pine);
+  --callout-info: var(--rp-rgb-foam);
+  --callout-todo: var(--rp-rgb-pine);
+  --callout-tip: var(--rp-rgb-foam);
+  --callout-success: var(--rp-rgb-pine);
+  --callout-question: var(--rp-rgb-gold);
+  --callout-warning: var(--rp-rgb-gold);
+  --callout-fail: var(--rp-rgb-love);
+  --callout-error: var(--rp-rgb-love);
+  --callout-bug: var(--rp-rgb-love);
+  --callout-example: var(--rp-rgb-iris);
+  --callout-quote: var(--rp-rgb-subtle);
+  --callout-summary: var(--rp-rgb-rose);
+}
+
 body,
 .theme-light,
 .theme-dark {
@@ -40,116 +180,115 @@ body,
   --icon-m-stroke-width: calc(2px * var(--icon-stroke-modifier));
   --icon-l-stroke-width: calc(2px * var(--icon-stroke-modifier));
   --icon-xl-stroke-width: calc(1.25px * var(--icon-stroke-modifier));
-  --color-red: rgb(var(--color-red-rgb));
-  --color-orange: rgb(var(--color-orange-rgb));
-  --color-yellow: rgb(var(--color-yellow-rgb));
-  --color-green: rgb(var(--color-green-rgb));
-  --color-cyan: rgb(var(--color-cyan-rgb));
-  --color-blue: rgb(var(--color-blue-rgb));
-  --color-purple: rgb(var(--color-purple-rgb));
-  --color-pink: rgb(var(--color-pink-rgb));
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
   --shadow-surface: 0 0 0 var(--border-width) var(--background-modifier-hover);
   --shadow-xs: var(--shadow-s);
-  --background-modifier-hover: hsl(from var(--mono-100) h s l / 0.05) !important;
-  --interactive-normal: color-mix(in srgb, var(--background-primary), white 7%);
+  --interactive-normal: color-mix(in srgb, var(--background-primary), var(--rp-shine) 7%);
   --interactive-hover: color-mix(in srgb, var(--interactive-normal), var(--background-secondary) 50%);
 }
 
 .theme-light {
   --workspace-background-translucent: hsl(from var(--background-secondary) h s l / var(--translucent-light-opacity));
-  --color-red-rgb: 254, 112, 112;
-  --color-orange-rgb: 242, 154, 100;
-  --color-yellow-rgb: 224, 205, 99;
-  --color-green-rgb: 74, 213, 95;
-  --color-cyan-rgb: 56, 219, 214;
-  --color-blue-rgb: 106, 173, 250;
-  --color-purple-rgb: 187, 158, 245;
-  --color-pink-rgb: 243, 125, 183;
-  --color-red: #fe7070;
-  --color-orange: #f29a64;
-  --color-yellow: #e0cd63;
-  --color-green: #4ad55f;
-  --color-cyan: #38dbd6;
-  --color-blue: #6aadfa;
-  --color-purple: #bb9ef5;
-  --color-pink: #f37db7;
-  --code-normal: #1f2328;
-  --code-comment: #6e7781;
-  --code-function: #8250df;
-  --code-important: #cf222e;
-  --code-keyword: #cf222e;
-  --code-property: #953800;
-  --code-punctuation: #800000;
-  --code-string: #0a3069;
-  --code-tag: #116329;
-  --code-value: #098658;
-  --color-base-00: #fdfdfd;
-  --color-base-05: #fcfcfc;
-  --color-base-10: #f8f8f8;
-  --color-base-20: #f5f5f5;
-  --color-base-25: #f2f2f2;
-  --color-base-30: #ebebeb;
-  --color-base-35: #e4e4e4;
-  --color-base-40: #d7d7d7;
-  --color-base-50: #b1b1b1;
-  --color-base-60: #8c8c8c;
-  --color-base-70: #747474;
-  --color-base-100: #3d3d3d;
+  --color-red-rgb: var(--rp-rgb-love);
+  --color-orange-rgb: var(--rp-rgb-rose);
+  --color-yellow-rgb: var(--rp-rgb-gold);
+  --color-green-rgb: var(--rp-rgb-pine);
+  --color-cyan-rgb: var(--rp-rgb-foam);
+  --color-blue-rgb: var(--rp-rgb-pine);
+  --color-purple-rgb: var(--rp-rgb-iris);
+  --color-pink-rgb: var(--rp-rgb-rose);
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
+  --code-normal: var(--rp-text);
+  --code-comment: var(--rp-subtle);
+  --code-function: var(--rp-rose);
+  --code-important: var(--rp-love);
+  --code-keyword: var(--rp-pine);
+  --code-property: var(--rp-foam);
+  --code-punctuation: var(--rp-subtle);
+  --code-string: var(--rp-gold);
+  --code-tag: var(--rp-foam);
+  --code-value: var(--rp-iris);
+  --color-base-00: var(--rp-surface);
+  --color-base-05: var(--rp-surface);
+  --color-base-10: var(--rp-base);
+  --color-base-20: var(--rp-base);
+  --color-base-25: var(--rp-overlay);
+  --color-base-30: var(--rp-highlight-low);
+  --color-base-35: var(--rp-highlight-med);
+  --color-base-40: var(--rp-highlight-high);
+  --color-base-50: var(--rp-muted);
+  --color-base-60: var(--rp-subtle);
+  --color-base-70: var(--rp-text);
+  --color-base-100: var(--rp-text);
   --background-modifier-form-field: var(--background-primary);
-  --shadow-s: 0 0 0 var(--border-width) hsl(0 0% 0% / 0.05), 0 2px 2px hsl(0 0% 0% / 0.05), 0 4px 8px hsl(0 0% 0% / 0.025);
+  --shadow-s: 0 0 0 var(--border-width) hsl(from var(--rp-shadow) h s l / 0.05), 0 2px 2px hsl(from var(--rp-shadow) h s l / 0.05), 0 4px 8px hsl(from var(--rp-shadow) h s l / 0.025);
   --shadow-l:
-    0 0 0 var(--border-width) hsl(0 0% 0% / 0.05), 0 1px 2px -1px hsl(0 0% 0% / 0.05), 0 2px 4px hsl(0 0% 0% / 0.05), 0px 12px 24px -16px hsl(0 0% 15% / 0.15);
+    0 0 0 var(--border-width) hsl(from var(--rp-shadow) h s l / 0.05), 0 1px 2px -1px hsl(from var(--rp-shadow) h s l / 0.05), 0 2px 4px hsl(from var(--rp-shadow) h s l / 0.05), 0px 12px 24px -16px hsl(from var(--rp-shadow) h s l / 0.15);
 }
 
 .theme-dark {
   --workspace-background-translucent: hsl(from var(--background-secondary) h s l / var(--translucent-dark-opacity));
-  --color-red-rgb: 217, 90, 95;
-  --color-orange-rgb: 219, 134, 80;
-  --color-yellow-rgb: 196, 180, 94;
-  --color-green-rgb: 72, 196, 90;
-  --color-cyan-rgb: 63, 186, 182;
-  --color-blue-rgb: 86, 148, 218;
-  --color-purple-rgb: 142, 125, 194;
-  --color-pink-rgb: 222, 103, 147;
-  --color-red: #d95a5f;
-  --color-orange: #db8650;
-  --color-yellow: #c4b45e;
-  --color-green: #48c45a;
-  --color-cyan: #3fbab6;
-  --color-blue: #5694da;
-  --color-purple: #8e7dc2;
-  --color-pink: #de6793;
-  --code-normal: #c9d1d9;
-  --code-comment: #8b949e;
-  --code-function: #d2a8ff;
-  --code-important: #ff7b72;
-  --code-keyword: #ff7b72;
-  --code-property: #ffa657;
-  --code-punctuation: #808080;
-  --code-string: #a5d6ff;
-  --code-tag: #7ee787;
-  --code-value: #b5cea8;
-  --color-base-00: #161616;
-  --color-base-05: #171717;
-  --color-base-10: #181818;
-  --color-base-20: #1c1c1c;
-  --color-base-25: #222222;
-  --color-base-30: #292929;
-  --color-base-35: #303030;
-  --color-base-40: #383838;
-  --color-base-50: #555555;
-  --color-base-60: #6e6e6e;
-  --color-base-70: #898989;
-  --color-base-100: #c1c1c1;
+  --color-red-rgb: var(--rp-rgb-love);
+  --color-orange-rgb: var(--rp-rgb-rose);
+  --color-yellow-rgb: var(--rp-rgb-gold);
+  --color-green-rgb: var(--rp-rgb-pine);
+  --color-cyan-rgb: var(--rp-rgb-foam);
+  --color-blue-rgb: var(--rp-rgb-pine);
+  --color-purple-rgb: var(--rp-rgb-iris);
+  --color-pink-rgb: var(--rp-rgb-rose);
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
+  --code-normal: var(--rp-text);
+  --code-comment: var(--rp-subtle);
+  --code-function: var(--rp-rose);
+  --code-important: var(--rp-love);
+  --code-keyword: var(--rp-pine);
+  --code-property: var(--rp-foam);
+  --code-punctuation: var(--rp-subtle);
+  --code-string: var(--rp-gold);
+  --code-tag: var(--rp-foam);
+  --code-value: var(--rp-iris);
+  --color-base-00: var(--rp-surface);
+  --color-base-05: var(--rp-surface);
+  --color-base-10: var(--rp-base);
+  --color-base-20: var(--rp-base);
+  --color-base-25: var(--rp-overlay);
+  --color-base-30: var(--rp-highlight-low);
+  --color-base-35: var(--rp-highlight-med);
+  --color-base-40: var(--rp-highlight-high);
+  --color-base-50: var(--rp-muted);
+  --color-base-60: var(--rp-subtle);
+  --color-base-70: var(--rp-text);
+  --color-base-100: var(--rp-text);
   --background-modifier-form-field: var(--background-secondary);
-  --shadow-s: 0 0 0 var(--border-width) hsl(0 0% 100% / 0.07), 0 8px 24px hsl(0 0% 0% / 0.1), 0 8px 8px hsl(0 0% 0% / 0.1), 0 4px 12px -4px hsl(0 0% 0% / 0.35);
+  --shadow-s: 0 0 0 var(--border-width) hsl(from var(--rp-shine) h s l / 0.07), 0 8px 24px hsl(from var(--rp-shadow) h s l / 0.1), 0 8px 8px hsl(from var(--rp-shadow) h s l / 0.1), 0 4px 12px -4px hsl(from var(--rp-shadow) h s l / 0.35);
   --shadow-l:
-    0 0 0 var(--border-width) hsl(0 0% 100% / 0.07), 0 1px 2px -1px hsl(0 0% 0% / 0.1), 0 2px 4px hsl(0 0% 0% / 0.1), 0px 12px 24px -16px hsl(0 0% 15% / 0.35);
+    0 0 0 var(--border-width) hsl(from var(--rp-shine) h s l / 0.07), 0 1px 2px -1px hsl(from var(--rp-shadow) h s l / 0.1), 0 2px 4px hsl(from var(--rp-shadow) h s l / 0.1), 0px 12px 24px -16px hsl(from var(--rp-shadow) h s l / 0.35);
 }
 .theme-dark.is-mobile {
-  --color-base-00: #161616;
-  --color-base-10: #181818;
-  --color-base-20: #1c1c1c;
+  --color-base-00: var(--rp-surface);
+  --color-base-10: var(--rp-base);
+  --color-base-20: var(--rp-base);
 }
 
 body:not(.is-mobile) {
@@ -332,7 +471,7 @@ body {
   --colorist-c-dark: 0;
   --colorist-h-dark: calc(var(--accent-h) + 25);
 }
-body.theme-light {
+body.theme-light:is(.color-scheme-accent, .material-color) {
   --color-base-00: oklch(
     pow(var(--colorist-l-00), var(--colorist-l-light)) min(0.1, calc(var(--colorist-c-00) * var(--colorist-c-light))) var(--colorist-h-light)
   );
@@ -370,12 +509,12 @@ body.theme-light {
     pow(var(--colorist-l-100), var(--colorist-l-light)) min(0.1, calc(var(--colorist-c-100) * var(--colorist-c-light))) var(--colorist-h-light)
   );
 }
-body.theme-light.color-scheme-accent {
+body.theme-light:is(.color-scheme-accent, .material-color).color-scheme-accent {
   --color-accent: oklch(0.65 max(0.15, calc(var(--colorist-c-light) * 0.1)) var(--colorist-h-light));
   --color-accent-1: oklch(0.7 max(0.15, calc(var(--colorist-c-light) * 0.1)) var(--colorist-h-light));
   --color-accent-2: oklch(0.75 max(0.15, calc(var(--colorist-c-light) * 0.1)) var(--colorist-h-light));
 }
-body.theme-dark {
+body.theme-dark:is(.color-scheme-accent, .material-color) {
   --color-base-00: oklch(
     pow(var(--colorist-l-00), calc(1 / var(--colorist-l-dark))) min(0.1, calc(var(--colorist-c-00) * var(--colorist-c-dark))) var(--colorist-h-dark)
   );
@@ -413,7 +552,7 @@ body.theme-dark {
     pow(var(--colorist-l-100), calc(1 / var(--colorist-l-dark))) min(0.1, calc(var(--colorist-c-100) * var(--colorist-c-dark))) var(--colorist-h-dark)
   );
 }
-body.theme-dark.color-scheme-accent {
+body.theme-dark:is(.color-scheme-accent, .material-color).color-scheme-accent {
   --color-accent: oklch(0.65 max(0.15, calc(var(--colorist-c-dark) * 0.1)) var(--colorist-h-dark));
   --color-accent-1: oklch(0.8 max(0.15, calc(var(--colorist-c-dark) * 0.1)) var(--colorist-h-dark));
   --color-accent-2: oklch(0.95 max(0.15, calc(var(--colorist-c-dark) * 0.1)) var(--colorist-h-dark));
@@ -476,22 +615,22 @@ body.theme-dark.color-scheme-accent {
 body:is(.mod-macos, .adaptive-mode-off).theme-light {
   --colorist-l-light: 1;
   --colorist-h-light: 285;
-  --color-red-rgb: 255, 56, 60;
-  --color-orange-rgb: 255, 141, 40;
-  --color-yellow-rgb: 255, 204, 0;
-  --color-green-rgb: 52, 199, 89;
-  --color-cyan-rgb: 0, 192, 232;
-  --color-blue-rgb: 0, 136, 255;
-  --color-purple-rgb: 203, 48, 224;
-  --color-pink-rgb: 255, 45, 85;
-  --color-red: #ff383c;
-  --color-orange: #ff8d28;
-  --color-yellow: #ffcc00;
-  --color-green: #34c759;
-  --color-cyan: #00c0e8;
-  --color-blue: #0088ff;
-  --color-purple: #cb30e0;
-  --color-pink: #ff2d55;
+  --color-red-rgb: var(--rp-rgb-love);
+  --color-orange-rgb: var(--rp-rgb-rose);
+  --color-yellow-rgb: var(--rp-rgb-gold);
+  --color-green-rgb: var(--rp-rgb-pine);
+  --color-cyan-rgb: var(--rp-rgb-foam);
+  --color-blue-rgb: var(--rp-rgb-pine);
+  --color-purple-rgb: var(--rp-rgb-iris);
+  --color-pink-rgb: var(--rp-rgb-rose);
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
 }
 body:is(.mod-macos, .adaptive-mode-off).theme-light:not(.is-mobile) {
   --colorist-c-light: 0;
@@ -556,22 +695,22 @@ body:is(.mod-macos, .adaptive-mode-off).theme-light.is-mobile {
 body:is(.mod-macos, .adaptive-mode-off).theme-dark {
   --colorist-l-dark: 1;
   --colorist-h-dark: 285;
-  --color-red-rgb: 255, 66, 69;
-  --color-orange-rgb: 255, 146, 48;
-  --color-yellow-rgb: 255, 214, 0;
-  --color-green-rgb: 48, 209, 88;
-  --color-cyan-rgb: 60, 211, 254;
-  --color-blue-rgb: 0, 145, 255;
-  --color-purple-rgb: 107, 52, 242;
-  --color-pink-rgb: 255, 55, 95;
-  --color-red: #ff4245;
-  --color-orange: #ff9230;
-  --color-yellow: #ffd600;
-  --color-green: #30d158;
-  --color-cyan: #3cd3fe;
-  --color-blue: #0091ff;
-  --color-purple: #6b34f2;
-  --color-pink: #ff375f;
+  --color-red-rgb: var(--rp-rgb-love);
+  --color-orange-rgb: var(--rp-rgb-rose);
+  --color-yellow-rgb: var(--rp-rgb-gold);
+  --color-green-rgb: var(--rp-rgb-pine);
+  --color-cyan-rgb: var(--rp-rgb-foam);
+  --color-blue-rgb: var(--rp-rgb-pine);
+  --color-purple-rgb: var(--rp-rgb-iris);
+  --color-pink-rgb: var(--rp-rgb-rose);
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
 }
 body:is(.mod-macos, .adaptive-mode-off).theme-dark:not(.is-mobile) {
   --colorist-c-dark: 0;
@@ -2021,8 +2160,8 @@ body.is-mobile.theme-dark {
   --menu-divider-color: var(--background-modifier-hover);
   --mobile-sidebar-background: var(--background-secondary);
   --modal-background: var(--background-primary);
-  --interactive-normal: color-mix(in srgb, var(--background-primary), white 5%);
-  --interactive-hover: color-mix(in srgb, var(--interactive-normal), black 5%);
+  --interactive-normal: color-mix(in srgb, var(--background-primary), var(--rp-shine) 5%);
+  --interactive-hover: color-mix(in srgb, var(--interactive-normal), var(--rp-shadow) 5%);
 }
 body.is-mobile:not(.mod-macos, .adaptive-mode-off) {
   --raised: none;
@@ -2086,7 +2225,6 @@ body.is-mobile .workspace-drawer .nav-header {
 body.is-mobile .workspace-drawer .search-row,
 body.is-mobile .workspace-drawer .nav-header .search-input-container {
   margin: 8px var(--safe-area-inset-side) 0;
-  width: -webkit-fill-available;
   width: stretch;
 }
 body.is-mobile .workspace-drawer .nav-buttons-container {
@@ -2758,7 +2896,7 @@ body.minimal-theme .workspace::before {
 /*!
 /* @settings
 
-name: Cupertino
+name: Cupertino Rosé Pine
 id: cupertino
 settings:
     - 
@@ -3175,8 +3313,7 @@ body:not(.is-android:not(.adaptive-mode-off)) .setting-item[data-id=material-col
   .markdown-source-view mark,
   .cm-s-obsidian span.cm-highlight,
   .cm-s-obsidian span.cm-highlight-color-widget {
-    -webkit-box-decoration-break: clone;
-            box-decoration-break: clone;
+    box-decoration-break: clone;
     padding: 2px;
     color: var(--text-highlight, var(--text-normal));
   }
@@ -3272,7 +3409,6 @@ body:not(.is-android:not(.adaptive-mode-off)) .setting-item[data-id=material-col
   }
   .img-grid .markdown-preview-section .el-p > p:has(> .image-embed):has(span:last-child) img,
   .img-grid .markdown-preview-section .el-p > p:has(> img):not(:has(> :not(img))) img {
-    height: -webkit-fill-available;
     height: stretch;
     overflow: auto;
     object-fit: cover;
@@ -3509,12 +3645,12 @@ body:not(.is-android:not(.adaptive-mode-off)) .setting-item[data-id=material-col
     overflow-x: unset;
   }
   .callout:not([data-callout]) {
-    --callout-color: var(--color-accent);
+    --callout-color: var(--color-blue-rgb);
   }
   body:is(.mod-macos, .adaptive-mode-off) .callout:not([data-callout=note-toolbar]) {
-    box-shadow: 0 0 0 0.5pt hsl(from var(--callout-color) h s l/var(--callout-border-opacity)), var(--raised-shadow);
+    box-shadow: 0 0 0 0.5pt hsl(from rgb(var(--callout-color)) h s l/var(--callout-border-opacity)), var(--raised-shadow);
     background: var(--raised-background);
-    background-color: hsl(from var(--callout-color) h s l/0.15);
+    background-color: hsl(from rgb(var(--callout-color)) h s l/0.15);
     border: none;
   }
 }
@@ -3886,7 +4022,7 @@ body.obsidian-app .search-input-container {
 }
 body {
   --dropdown-padding-start: var(--font-ui-small);
-  --toggle-thumb-color: #fff;
+  --toggle-thumb-color: var(--rp-shine);
   --toggle-border-width: 2px;
   --toggle-s-border-width: var(--toggle-border-width);
   --toggle-s-thumb-height: var(--toggle-thumb-height);
@@ -3945,7 +4081,6 @@ body:not(.accented-interface) .checkbox-container {
 
 input[type=range]::-webkit-slider-thumb {
   border: none;
-  -webkit-transition: var(--anim-duration-moderate) var(--anim-motion-baseline);
   transition: var(--anim-duration-moderate) var(--anim-motion-baseline);
 }
 
@@ -3973,38 +4108,38 @@ body:is(.mod-macos, .adaptive-mode-off) {
   --shadow-extra: 0 0 transparent;
 }
 body:is(.mod-macos, .adaptive-mode-off).theme-light {
-  --blur-background: hsl(0 0% 95% / 0.5);
+  --blur-background: hsl(from var(--rp-overlay) h s l / 0.5);
   --raised-background: linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--blur-background), white 25%),
+    color-mix(in oklch, var(--blur-background), var(--rp-shine) 25%),
     var(--blur-background) 25%,
     var(--blur-background) 50%,
-    color-mix(in oklch, var(--blur-background), white 25%)
+    color-mix(in oklch, var(--blur-background), var(--rp-shine) 25%)
   );
   --shadow-edges:
-    var(--shadow-extra), 0 0 0 0.5pt hsl(0 0% 0% / 0.075), -1px 0 0 -0.5pt hsl(0 0% 0% / 0.3), 1px 0 0 -0.5pt hsl(0 0% 0% / 0.3),
-    inset 0 1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.5), inset 0 -1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.5) !important;
-  --shadow-xs: var(--shadow-edges), 0 2px 8px hsl(0 0% 0% / 0.035);
-  --shadow-s: var(--shadow-edges), 0 8px 48px 0 hsl(0 0% 0% / 0.25);
-  --shadow-l: var(--shadow-edges), 0 18px 54px 0 hsl(0 0% 0% / 0.35);
-  --shadow-surface: var(--shadow-edges), 0 4px 24px hsl(0 0% 0% / 0.05);
+    var(--shadow-extra), 0 0 0 0.5pt hsl(from var(--rp-shadow) h s l / 0.075), -1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.3), 1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.3),
+    inset 0 1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.5), inset 0 -1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.5) !important;
+  --shadow-xs: var(--shadow-edges), 0 2px 8px hsl(from var(--rp-shadow) h s l / 0.035);
+  --shadow-s: var(--shadow-edges), 0 8px 48px 0 hsl(from var(--rp-shadow) h s l / 0.25);
+  --shadow-l: var(--shadow-edges), 0 18px 54px 0 hsl(from var(--rp-shadow) h s l / 0.35);
+  --shadow-surface: var(--shadow-edges), 0 4px 24px hsl(from var(--rp-shadow) h s l / 0.05);
 }
 body:is(.mod-macos, .adaptive-mode-off).theme-dark {
-  --blur-background: hsl(0 0% 20% / 0.5);
+  --blur-background: hsl(from var(--rp-overlay) h s l / 0.5);
   --raised-background: linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--blur-background), white 3.5%),
+    color-mix(in oklch, var(--blur-background), var(--rp-shine) 3.5%),
     var(--blur-background) 25%,
     var(--blur-background) 75%,
-    color-mix(in oklch, var(--blur-background), white 3.5%)
+    color-mix(in oklch, var(--blur-background), var(--rp-shine) 3.5%)
   );
   --shadow-edges:
-    var(--shadow-extra), 0 0 0 0.5pt hsl(0 0% 0% / 0.07), -1px 0 0 -0.5pt hsl(0 0% 0% / 0.15), 1px 0 0 -0.5pt hsl(0 0% 0% / 0.15),
-    inset 0px 1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.25), inset 0px -1.5pt 1.5pt -1.5pt hsl(0 0% 100% / 0.25) !important;
+    var(--shadow-extra), 0 0 0 0.5pt hsl(from var(--rp-shadow) h s l / 0.07), -1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.15), 1px 0 0 -0.5pt hsl(from var(--rp-shadow) h s l / 0.15),
+    inset 0px 1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.25), inset 0px -1.5pt 1.5pt -1.5pt hsl(from var(--rp-shine) h s l / 0.25) !important;
   --shadow-xs: var(--shadow-edges);
-  --shadow-s: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.1), var(--shadow-edges), 0 8px 48px 0 hsl(0 0% 0% / 0.45);
-  --shadow-l: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.1), var(--shadow-edges), 0 18px 54px 0 hsl(0 0% 0% / 0.57), 0 0 1px 0 hsl(0 0% 0% / 0.8);
-  --shadow-surface: var(--shadow-edges), inset 0 0 1px 1px hsl(0 0% 100% / 0.05), 0 8px 16px hsl(0 0% 0% / 0.2);
+  --shadow-s: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.1), var(--shadow-edges), 0 8px 48px 0 hsl(from var(--rp-shadow) h s l / 0.45);
+  --shadow-l: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.1), var(--shadow-edges), 0 18px 54px 0 hsl(from var(--rp-shadow) h s l / 0.57), 0 0 1px 0 hsl(from var(--rp-shadow) h s l / 0.8);
+  --shadow-surface: var(--shadow-edges), inset 0 0 1px 1px hsl(from var(--rp-shine) h s l / 0.05), 0 8px 16px hsl(from var(--rp-shadow) h s l / 0.2);
 }
 body:is(.mod-macos, .adaptive-mode-off):not(.is-mobile) {
   --tab-action-width: 36px;
@@ -4013,10 +4148,10 @@ body:is(.mod-macos, .adaptive-mode-off):not(.is-mobile) {
   --blur-radius-l: calc(14px * var(--blur-modifier));
 }
 body:is(.mod-macos, .adaptive-mode-off):not(.is-mobile).theme-light {
-  --shadow-extra: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.25);
+  --shadow-extra: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.25);
 }
 body:is(.mod-macos, .adaptive-mode-off):not(.is-mobile).theme-dark {
-  --shadow-extra: inset 0 0 0 0.5pt hsl(0 0% 100% / 0.05);
+  --shadow-extra: inset 0 0 0 0.5pt hsl(from var(--rp-shine) h s l / 0.05);
 }
 body:is(.mod-macos, .adaptive-mode-off).is-mobile {
   --titlebar-background: transparent;
@@ -4061,7 +4196,7 @@ body:is(.mod-macos, .adaptive-mode-off) {
   --slider-thumb-height: 16px;
   --slider-thumb-width: 20px;
   --slider-thumb-radius: var(--toggle-thumb-radius);
-  --slider-thumb-shadow: 0 1px 4px hsl(0 0% 0% / 0.07), 0 1px 8px hsl(0 0% 0% / 0.07);
+  --slider-thumb-shadow: 0 1px 4px hsl(from var(--rp-shadow) h s l / 0.07), 0 1px 8px hsl(from var(--rp-shadow) h s l / 0.07);
   --slider-track-height: 6px;
   --slider-track-background: var(--background-modifier-border-hover);
 }
@@ -4071,7 +4206,7 @@ body:is(.mod-macos, .adaptive-mode-off).is-mobile {
   --slider-thumb-width: 37px;
 }
 body:is(.mod-macos, .adaptive-mode-off) input[type=range]:where(:not(:disabled))::-webkit-slider-thumb:active {
-  box-shadow: 0 0 0 1px hsla(0, 0%, 0%, 0.15), inset 0 0 1px 1px hsla(0, 0%, 100%, 0.35), 0 4px 8px -4px hsla(0, 0%, 100%, 0.5), 0 8px 8px hsla(0, 0%, 0%, 0.075);
+  box-shadow: 0 0 0 1px hsl(from var(--rp-shadow) h s l/0.15), inset 0 0 1px 1px hsl(from var(--rp-shine) h s l/0.35), 0 4px 8px -4px hsl(from var(--rp-shine) h s l/0.5), 0 8px 8px hsl(from var(--rp-shadow) h s l/0.075);
   background: none;
   scale: 1.25;
 }
@@ -4095,7 +4230,7 @@ body:is(.mod-macos, .adaptive-mode-off) .checkbox-container::after {
   box-shadow: var(--slider-thumb-shadow);
 }
 body:is(.mod-macos, .adaptive-mode-off) .checkbox-container:where(:not(.is-disabled)):active:after {
-  box-shadow: 0 0 0 1px hsla(0, 0%, 0%, 0.15), inset 0 0 1px 1px hsla(0, 0%, 100%, 0.35), 0 4px 8px -4px hsla(0, 0%, 100%, 0.5), 0 8px 8px hsla(0, 0%, 0%, 0.075);
+  box-shadow: 0 0 0 1px hsl(from var(--rp-shadow) h s l/0.15), inset 0 0 1px 1px hsl(from var(--rp-shine) h s l/0.35), 0 4px 8px -4px hsl(from var(--rp-shine) h s l/0.5), 0 8px 8px hsl(from var(--rp-shadow) h s l/0.075);
   background-color: transparent;
   left: calc(var(--toggle-border-width) * -2) !important;
 }
@@ -4466,7 +4601,7 @@ body:is(.mod-macos, .adaptive-mode-off) .modal.mod-settings .vertical-tab-nav-it
   background-image: linear-gradient(oklch(from var(--setting-nav-icon-background) calc(l * 1.075) c h), oklch(from var(--setting-nav-icon-background) calc(l * 0.975) c h));
   background-color: var(--setting-nav-icon-background);
   padding: 4px;
-  color: var(--setting-nav-icon-color, white);
+  color: var(--setting-nav-icon-color, var(--text-on-accent));
 }
 body:is(.mod-macos, .adaptive-mode-off) .modal.mod-settings .vertical-tab-nav-item[data-setting-id=canvas] .vertical-tab-nav-item-icon {
   --setting-nav-icon-color: var(--color-red);
@@ -4477,7 +4612,8 @@ body:is(.mod-macos, .adaptive-mode-off) .modal.mod-settings .vertical-tab-nav-it
   --setting-nav-icon-background: var(--color-base-20) !important;
 }
 body:is(.mod-macos, .adaptive-mode-off) .modal.mod-settings .vertical-tab-nav-item[data-setting-id=command-palette] .vertical-tab-nav-item-icon {
-  --setting-nav-icon-background: #242424;
+  --setting-nav-icon-background: var(--rp-overlay);
+  --setting-nav-icon-color: var(--rp-text);
 }
 body:is(.mod-macos, .adaptive-mode-off) .modal.mod-settings .vertical-tab-nav-item[data-setting-id=sync] .vertical-tab-nav-item-icon {
   --setting-nav-icon-color: var(--color-green);
@@ -4837,7 +4973,7 @@ body:is(.mod-macos, .adaptive-mode-off).is-phone .nav-files-container > div .tre
 }
 body:is(.mod-macos, .adaptive-mode-off).is-phone {
   --tab-switcher-background: transparent;
-  --tab-switcher-preview-background-shadow: 0 4px 16px hsl(0 0% 0% / 0.2);
+  --tab-switcher-preview-background-shadow: 0 4px 16px hsl(from var(--rp-shadow) h s l / 0.2);
 }
 body:is(.mod-macos, .adaptive-mode-off).is-phone .mobile-tab-switcher {
   background: linear-gradient(hsl(from var(--mono-0) h s l/0.5), var(--mobile-sidebar-background)) !important;
@@ -4909,7 +5045,7 @@ body.mod-windows:not(.adaptive-mode-off) {
   --blur-radius-m: 8px;
   --blur-radius-l: 12px;
   --blur-saturation: 1;
-  --interactive-normal: color-mix(in srgb, var(--background-primary), white 12.5%);
+  --interactive-normal: color-mix(in srgb, var(--background-primary), var(--rp-shine) 12.5%);
   --interactive-hover: color-mix(in srgb, var(--interactive-normal), var(--mono-100) 2.5%);
   --interactive-active: color-mix(in srgb, var(--interactive-normal), var(--mono-0) 2.5%);
   --background-modifier-form-field: var(--interactive-normal);
@@ -4920,22 +5056,22 @@ body.mod-windows:not(.adaptive-mode-off).is-mobile {
   --slider-thumb-height: 24px;
 }
 body.mod-windows:not(.adaptive-mode-off).theme-light {
-  --input-shadow: inset 0 var(--border-width-offset) hsl(0 0% 0% / 0.1), inset 0 0 0 var(--input-border-width) var(--background-modifier-border);
+  --input-shadow: inset 0 var(--border-width-offset) hsl(from var(--rp-shadow) h s l / 0.1), inset 0 0 0 var(--input-border-width) var(--background-modifier-border);
   --input-shadow-hover: var(--input-shadow);
   --input-shadow-active: inset 0 0 0 var(--input-border-width) var(--background-modifier-border);
-  --shadow-s: 0px 1px 2px hsl(0 0% 0% / 0.028), 0px 3.4px 6.7px hsl(0 0% 0% / 0.042), 0px 15px 30px hsl(0 0% 0% / 0.07);
-  --shadow-l: 0px 32px 64px 0px hsl(0 0% 0% / 0.19), 0px 2px 21px 0px hsl(0 0% 0% / 0.15);
+  --shadow-s: 0px 1px 2px hsl(from var(--rp-shadow) h s l / 0.028), 0px 3.4px 6.7px hsl(from var(--rp-shadow) h s l / 0.042), 0px 15px 30px hsl(from var(--rp-shadow) h s l / 0.07);
+  --shadow-l: 0px 32px 64px 0px hsl(from var(--rp-shadow) h s l / 0.19), 0px 2px 21px 0px hsl(from var(--rp-shadow) h s l / 0.15);
   --modal-background: hsl(from var(--color-base-00) h s l / 85%);
-  --setting-items-background: hsl(0 0% 100% / 0.65);
+  --setting-items-background: hsl(from var(--rp-shine) h s l / 0.65);
 }
 body.mod-windows:not(.adaptive-mode-off).theme-dark {
-  --input-shadow: inset 0 var(--input-border-width) var(--background-modifier-hover), 0 0 0 var(--input-border-width) hsl(0 0% 0% / 0.05);
+  --input-shadow: inset 0 var(--input-border-width) var(--background-modifier-hover), 0 0 0 var(--input-border-width) hsl(from var(--rp-shadow) h s l / 0.05);
   --input-shadow-hover: var(--input-shadow);
   --input-shadow-active: inset 0 0 0 var(--input-border-width) var(--background-modifier-hover);
-  --shadow-s: 0px 1px 2px hsl(0 0% 0% / 0.028), 0px 3.4px 6.7px hsl(0 0% 0% / 0.042), 0px 15px 30px hsl(0 0% 0% / 0.07);
-  --shadow-l: 0px 32px 64px 0px hsl(0 0% 0% / 0.37), 0px 2px 21px 0px hsl(0 0% 0% / 0.37);
+  --shadow-s: 0px 1px 2px hsl(from var(--rp-shadow) h s l / 0.028), 0px 3.4px 6.7px hsl(from var(--rp-shadow) h s l / 0.042), 0px 15px 30px hsl(from var(--rp-shadow) h s l / 0.07);
+  --shadow-l: 0px 32px 64px 0px hsl(from var(--rp-shadow) h s l / 0.37), 0px 2px 21px 0px hsl(from var(--rp-shadow) h s l / 0.37);
   --modal-background: hsl(from var(--color-base-25) h s l / 90%);
-  --setting-items-background: hsl(0 0% 100% / 0.035);
+  --setting-items-background: hsl(from var(--rp-shine) h s l / 0.035);
 }
 body.mod-windows:not(.adaptive-mode-off).is-translucent {
   --modal-background: var(--background-secondary);
@@ -5041,7 +5177,7 @@ body.mod-windows:not(.adaptive-mode-off) .modal.mod-settings .setting-item::befo
   content: none;
 }
 body.mod-windows:not(.adaptive-mode-off) .modal.mod-settings .setting-item:not(.setting-item-heading) {
-  border: var(--border-width) solid hsla(0, 0%, 0%, 0.075);
+  border: var(--border-width) solid hsl(from var(--rp-shadow) h s l/0.075);
   border-radius: var(--radius-m);
   background-color: var(--setting-items-background);
 }
@@ -5083,7 +5219,7 @@ body.mod-windows:not(.adaptive-mode-off):not(.is-mobile):not(.nav-action-center)
   content: "";
 }
 body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .modal-bg {
-  background-color: black;
+  background-color: var(--rp-shadow);
   opacity: 0.3 !important;
 }
 body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .menu,
@@ -5140,7 +5276,7 @@ body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .modal-header-button:em
 }
 body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .modal-header-button:hover {
   background-color: var(--color-red);
-  color: white;
+  color: var(--text-on-accent);
 }
 body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .modal:not(.mod-sidebar-layout) {
   padding: 0;
@@ -5156,7 +5292,7 @@ body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .modal:not(.mod-sidebar
 body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .modal:not(.mod-sidebar-layout) .modal-button-container {
   margin: 0;
   border-top: var(--divider-width) solid var(--background-modifier-border);
-  background-color: hsla(0, 0%, 0%, 0.05);
+  background-color: hsl(from var(--rp-shadow) h s l/0.05);
   padding: 24px;
 }
 body.mod-windows:not(.adaptive-mode-off):not(.is-mobile) .modal:not(.mod-sidebar-layout) .modal-button-container button {
@@ -5230,8 +5366,8 @@ body.is-android:not(.adaptive-mode-off) {
   --menu-radius: var(--radius-l);
   --input-shadow: none;
   --input-shadow-hover: none;
-  --shadow-s: hsl(0 0% 0% / 0.2) 0px 3px 3px -2px, hsl(0 0% 0% / 0.14) 0px 3px 4px 0px, hsl(0 0% 0% / 0.12) 0px 1px 8px 0px !important;
-  --shadow-l: hsl(0 0% 0% / 0.2) 0px 3px 5px -1px, hsl(0 0% 0% / 0.14) 0px 6px 10px 0px, hsl(0 0% 0% / 0.12) 0px 1px 18px 0px !important;
+  --shadow-s: hsl(from var(--rp-shadow) h s l / 0.2) 0px 3px 3px -2px, hsl(from var(--rp-shadow) h s l / 0.14) 0px 3px 4px 0px, hsl(from var(--rp-shadow) h s l / 0.12) 0px 1px 8px 0px !important;
+  --shadow-l: hsl(from var(--rp-shadow) h s l / 0.2) 0px 3px 5px -1px, hsl(from var(--rp-shadow) h s l / 0.14) 0px 6px 10px 0px, hsl(from var(--rp-shadow) h s l / 0.12) 0px 1px 18px 0px !important;
 }
 body.is-android:not(.adaptive-mode-off) button:not([aria-disabled=true]),
 body.is-android:not(.adaptive-mode-off) .clickable-icon:not([aria-disabled=true]),
@@ -5460,8 +5596,8 @@ body.is-android:not(.adaptive-mode-off).is-phone .prompt .suggestion-item {
 body.mod-linux:not(.is-android):not(.adaptive-mode-off) {
   --font-interface-theme: "Adwaita Sans", "Adwaita Sans Text";
   --font-text-theme: "Adwaita Sans", "Adwaita Sans Text";
-  --shadow-s: 0 0 0 1px rgba(0, 0, 6, 3%), 0 1px 3px 1px rgba(0, 0, 6, 7%), 0 2px 6px 2px rgba(0, 0, 6, 3%);
-  --shadow-l: 0 0 14px 5px hsl(0 0% 0% / 15%), 0 0 5px 2px hsl(0 0% 0% / 10%), 0 0 0 1px hsl(0 0% 0% / 5%);
+  --shadow-s: 0 0 0 1px rgb(from var(--rp-shadow) r g b / 3%), 0 1px 3px 1px rgb(from var(--rp-shadow) r g b / 7%), 0 2px 6px 2px rgb(from var(--rp-shadow) r g b / 3%);
+  --shadow-l: 0 0 14px 5px hsl(from var(--rp-shadow) h s l / 15%), 0 0 5px 2px hsl(from var(--rp-shadow) h s l / 10%), 0 0 0 1px hsl(from var(--rp-shadow) h s l / 5%);
   --input-border-width: 0;
   --input-shadow: none;
   --input-shadow-hover: none;
@@ -5538,7 +5674,7 @@ body.mod-linux:not(.is-android):not(.adaptive-mode-off) {
   --setting-group-heading-weight: calc(var(--font-weight) + var(--bold-modifier));
   --setting-items-padding-x: 14px;
   --setting-items-padding-y: calc(12px * var(--density-modifier));
-  --setting-items-shadow: 0 0 0 1px rgba(0, 0, 6, 3%), 0 1px 3px 1px rgba(0, 0, 6, 7%), 0 2px 6px 2px rgba(0, 0, 6, 3%);
+  --setting-items-shadow: 0 0 0 1px rgb(from var(--rp-shadow) r g b / 3%), 0 1px 3px 1px rgb(from var(--rp-shadow) r g b / 7%), 0 2px 6px 2px rgb(from var(--rp-shadow) r g b / 3%);
 }
 body.mod-linux:not(.is-android):not(.adaptive-mode-off).theme-light {
   --settings-background: var(--background-primary-alt);
@@ -6022,8 +6158,7 @@ li[data-task="-"] > p > input:checked:after {
 input[data-task="-"],
 li[data-task="-"],
 .HyperMD-list-line[data-task="-"] {
-  -webkit-text-decoration: var(--checklist-done-decoration);
-          text-decoration: var(--checklist-done-decoration);
+  text-decoration: var(--checklist-done-decoration);
   color: var(--text-faint);
 }
 
@@ -6366,7 +6501,6 @@ body:not(.banner-off) .mod-root .view-content:not(.pixel-banner, .has-banner) di
   position: absolute;
   inset: var(--view-top-spacing-markdown) var(--banner-image-inset) auto;
   border-radius: var(--banner-image-radius);
-  width: -webkit-fill-available;
   width: stretch;
   height: var(--banner-image-height);
   overflow: hidden;
@@ -6799,8 +6933,7 @@ body {
 }
 
 .cards table.dataview thead {
-  -webkit-user-select: none;
-          user-select: none;
+  user-select: none;
   width: 24px;
   height: 24px;
   float: right;
@@ -7275,7 +7408,6 @@ body:not(.is-mobile).hover-sidedock.tab-top-left-stacked:not(.mod-macos) .mod-si
 body:not(.is-mobile).hover-ribbon.show-ribbon .workspace-ribbon {
   position: absolute;
   z-index: 12;
-  height: -webkit-fill-available;
   height: stretch;
   opacity: 0;
   transform: translateX(calc(-1 * var(--ribbon-width) + var(--hover-sidedock-trigger-area)));
@@ -7346,43 +7478,43 @@ GNOME Project
 https://gitlab.gnome.org/GNOME/libadwaita/
 */
 body.mod-linux:not(.is-android):not(.adaptive-mode-off).theme-light {
-  --background-primary: #fff;
-  --background-primary-alt: #fff;
-  --background-secondary: #ebebed;
-  --background-secondary-alt: #f3f3f5;
-  --background-modifier-border: #d0d0d2;
-  --interactive-normal: #d9d9dc;
-  --interactive-hover: #d0d0d2;
-  --text-normal: #333338;
-  --text-muted: #5c5c60;
-  --text-faint: #858587;
-  --color-red: #ed333b;
-  --color-orange: #ff7800;
-  --color-yellow: #f6d32d;
-  --color-green: #2ec27e;
-  --color-cyan: #23a4ad;
-  --color-blue: #62a0ea;
-  --color-purple: #c061cb;
-  --color-pink: #e061b2;
+  --background-primary: var(--rp-surface);
+  --background-primary-alt: var(--rp-base);
+  --background-secondary: var(--rp-base);
+  --background-secondary-alt: var(--rp-overlay);
+  --background-modifier-border: var(--rp-highlight-med);
+  --interactive-normal: var(--rp-overlay);
+  --interactive-hover: var(--rp-highlight-med);
+  --text-normal: var(--rp-text);
+  --text-muted: var(--rp-subtle);
+  --text-faint: var(--rp-muted);
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
 }
 
 body.mod-linux:not(.is-android):not(.adaptive-mode-off).theme-dark {
-  --background-primary: #1d1d20;
-  --background-primary-alt: #2e2e32;
-  --background-secondary: #2e2e32;
-  --background-secondary-alt: #28282c;
-  --background-modifier-border: #4d4d51;
-  --interactive-normal: #424246;
-  --interactive-hover: #4d4d51;
-  --text-normal: #fff;
-  --text-muted: #d2d2d2;
-  --text-faint: #99999b;
-  --color-red: #e01b24;
-  --color-orange: #e66100;
-  --color-yellow: #f5c211;
-  --color-green: #26a269;
-  --color-cyan: #2190a4;
-  --color-blue: #3584e4;
-  --color-purple: #9141ac;
-  --color-pink: #d561aa;
+  --background-primary: var(--rp-surface);
+  --background-primary-alt: var(--rp-base);
+  --background-secondary: var(--rp-base);
+  --background-secondary-alt: var(--rp-overlay);
+  --background-modifier-border: var(--rp-highlight-med);
+  --interactive-normal: var(--rp-overlay);
+  --interactive-hover: var(--rp-highlight-med);
+  --text-normal: var(--rp-text);
+  --text-muted: var(--rp-subtle);
+  --text-faint: var(--rp-muted);
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
 }

@@ -1,0 +1,145 @@
+/*! Cupertino Rosé Pine — MIT
+ * Cupertino: Copyright (c) 2026 svnaxis
+ * Rosé Pine palette: Copyright (c) 2026 Rosé Pine
+ * Obsidian palette adaptation: Copyright (c) 2026 Oliver T. Edwards
+ * See LICENSE.txt and LICENSE-Rose-Pine.txt.
+ */
+
+.theme-light {
+  /* Rosé Pine Dawn */
+  --rp-base: #faf4ed;
+  --rp-surface: #fffaf3;
+  --rp-overlay: #f2e9e1;
+  --rp-muted: #9893a5;
+  --rp-subtle: #797593;
+  --rp-text: #575279;
+  --rp-love: #b4637a;
+  --rp-gold: #ea9d34;
+  --rp-rose: #d7827e;
+  --rp-pine: #286983;
+  --rp-foam: #56949f;
+  --rp-iris: #907aa9;
+  --rp-highlight-low: #f4ede8;
+  --rp-highlight-med: #dfdad9;
+  --rp-highlight-high: #cecacd;
+
+  --rp-rgb-love: 180, 99, 122;
+  --rp-rgb-gold: 234, 157, 52;
+  --rp-rgb-rose: 215, 130, 126;
+  --rp-rgb-pine: 40, 105, 131;
+  --rp-rgb-foam: 86, 148, 159;
+  --rp-rgb-iris: 144, 122, 169;
+
+  --accent-h: 197;
+  --accent-s: 53%;
+  --accent-l: 34%;
+  --rp-rgb-subtle: 121, 117, 147;
+  --rp-rgb-base: 250, 244, 237;
+  --rp-rgb-text: 87, 82, 121;
+  --rp-shadow: #191724;
+  --rp-shine: #fffaf3;
+}
+
+.theme-dark {
+  /* Rosé Pine */
+  --rp-base: #191724;
+  --rp-surface: #1f1d2e;
+  --rp-overlay: #26233a;
+  --rp-muted: #6e6a86;
+  --rp-subtle: #908caa;
+  --rp-text: #e0def4;
+  --rp-love: #eb6f92;
+  --rp-gold: #f6c177;
+  --rp-rose: #ebbcba;
+  --rp-pine: #31748f;
+  --rp-foam: #9ccfd8;
+  --rp-iris: #c4a7e7;
+  --rp-highlight-low: #21202e;
+  --rp-highlight-med: #403d52;
+  --rp-highlight-high: #524f67;
+
+  --rp-rgb-love: 235, 111, 146;
+  --rp-rgb-gold: 246, 193, 119;
+  --rp-rgb-rose: 235, 188, 186;
+  --rp-rgb-pine: 49, 116, 143;
+  --rp-rgb-foam: 156, 207, 216;
+  --rp-rgb-iris: 196, 167, 231;
+
+  --accent-h: 197;
+  --accent-s: 49%;
+  --accent-l: 38%;
+  --rp-rgb-subtle: 144, 140, 170;
+  --rp-rgb-base: 25, 23, 36;
+  --rp-rgb-text: 224, 222, 244;
+  --rp-shadow: #191724;
+  --rp-shine: #fffaf3;
+}
+
+// Shared semantic colors; platform components consume these without layout changes.
+body.theme-light,
+body.theme-dark,
+body.is-mobile.theme-light,
+body.is-mobile.theme-dark {
+  --background-primary: var(--color-base-00);
+  --background-primary-alt: var(--color-base-10);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-25);
+  --background-modifier-hover: var(--rp-overlay);
+  --background-modifier-active-hover: rgba(var(--rp-rgb-pine), 0.15);
+  --background-modifier-border: var(--rp-highlight-med);
+  --background-modifier-border-hover: var(--rp-highlight-high);
+  --background-modifier-border-focus: var(--rp-pine);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-60);
+  --text-faint: var(--color-base-50);
+  --text-error: var(--rp-love);
+  --text-success: var(--rp-foam);
+  --text-warning: var(--rp-gold);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent-1);
+  --color-accent: var(--rp-pine);
+  --color-accent-1: color-mix(in srgb, var(--rp-pine), var(--rp-shadow) 10%);
+  --color-accent-2: color-mix(in srgb, var(--rp-pine), var(--rp-shadow) 20%);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --text-on-accent: var(--rp-shine);
+  --text-on-accent-inverted: var(--rp-shadow);
+  --mono-rgb-0: var(--rp-rgb-base);
+  --mono-rgb-100: var(--rp-rgb-text);
+  --mono-0: var(--rp-base);
+  --mono-100: var(--rp-text);
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--link-color);
+  --link-external-color-hover: var(--link-color-hover);
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--text-normal);
+  --icon-color-active: var(--text-accent);
+  --icon-color-focused: var(--text-normal);
+  --text-selection: rgba(var(--rp-rgb-iris), 0.25);
+  --text-highlight-bg: rgba(var(--rp-rgb-gold), 0.25);
+  --text-highlight-bg-active: rgba(var(--rp-rgb-gold), 0.4);
+  --h1-color: var(--rp-love);
+  --h2-color: var(--rp-gold);
+  --h3-color: var(--rp-rose);
+  --h4-color: var(--rp-iris);
+  --h5-color: var(--rp-pine);
+  --h6-color: var(--rp-foam);
+  --table-border-color: var(--rp-highlight-med);
+  --bases-embed-border-color: var(--rp-highlight-med);
+  --hr-color: var(--rp-highlight-med);
+  --code-background: var(--rp-base);
+  --callout-default: var(--rp-rgb-pine);
+  --callout-info: var(--rp-rgb-foam);
+  --callout-todo: var(--rp-rgb-pine);
+  --callout-tip: var(--rp-rgb-foam);
+  --callout-success: var(--rp-rgb-pine);
+  --callout-question: var(--rp-rgb-gold);
+  --callout-warning: var(--rp-rgb-gold);
+  --callout-fail: var(--rp-rgb-love);
+  --callout-error: var(--rp-rgb-love);
+  --callout-bug: var(--rp-rgb-love);
+  --callout-example: var(--rp-rgb-iris);
+  --callout-quote: var(--rp-rgb-subtle);
+  --callout-summary: var(--rp-rgb-rose);
+}

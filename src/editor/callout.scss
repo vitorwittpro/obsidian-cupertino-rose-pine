@@ -49,16 +49,16 @@
   }
 
   .callout:not([data-callout]) {
-    --callout-color: var(--color-accent);
+    --callout-color: var(--color-blue-rgb);
   }
 
   // Callout: Cupertino
   body:is(.mod-macos, .adaptive-mode-off) .callout:not([data-callout="note-toolbar"]) {
     box-shadow:
-      0 0 0 0.5pt hsl(from var(--callout-color) h s l / var(--callout-border-opacity)),
+      0 0 0 0.5pt hsl(from rgb(var(--callout-color)) h s l / var(--callout-border-opacity)),
       var(--raised-shadow);
     background: var(--raised-background);
-    background-color: hsl(from var(--callout-color) h s l / 0.15);
+    background-color: hsl(from rgb(var(--callout-color)) h s l / 0.15);
     border: none;
   }
 }

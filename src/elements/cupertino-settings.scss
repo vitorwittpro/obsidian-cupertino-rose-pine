@@ -13,7 +13,7 @@ body:is(.mod-macos, .adaptive-mode-off) {
       );
       background-color: var(--setting-nav-icon-background);
       padding: 4px;
-      color: var(--setting-nav-icon-color, white);
+      color: var(--setting-nav-icon-color, var(--text-on-accent));
     }
 
     &[data-setting-id="canvas"] .vertical-tab-nav-item-icon {
@@ -25,7 +25,8 @@ body:is(.mod-macos, .adaptive-mode-off) {
       --setting-nav-icon-background: var(--color-base-20) !important;
     }
     &[data-setting-id="command-palette"] .vertical-tab-nav-item-icon {
-      --setting-nav-icon-background: #242424;
+      --setting-nav-icon-background: var(--rp-overlay);
+      --setting-nav-icon-color: var(--rp-text);
     }
     &[data-setting-id="sync"] .vertical-tab-nav-item-icon {
       --setting-nav-icon-color: var(--color-green);

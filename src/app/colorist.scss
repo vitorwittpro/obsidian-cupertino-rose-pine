@@ -6,7 +6,7 @@ body {
   --colorist-c-dark: 0;
   --colorist-h-dark: calc(var(--accent-h) + 25);
 
-  &.theme-light {
+  &.theme-light:is(.color-scheme-accent, .material-color) {
     --color-base-00: oklch(
       pow(var(--colorist-l-00), var(--colorist-l-light)) min(0.1, calc(var(--colorist-c-00) * var(--colorist-c-light))) var(--colorist-h-light)
     );
@@ -50,7 +50,7 @@ body {
       --color-accent-2: oklch(0.75 max(0.15, calc(var(--colorist-c-light) * 0.1)) var(--colorist-h-light));
     }
   }
-  &.theme-dark {
+  &.theme-dark:is(.color-scheme-accent, .material-color) {
     --color-base-00: oklch(
       pow(var(--colorist-l-00), calc(1 / var(--colorist-l-dark))) min(0.1, calc(var(--colorist-c-00) * var(--colorist-c-dark))) var(--colorist-h-dark)
     );
@@ -156,23 +156,23 @@ body:is(.mod-macos, .adaptive-mode-off).theme-light {
   --colorist-l-light: 1;
   --colorist-h-light: 285;
 
-  --color-red-rgb: 255, 56, 60;
-  --color-orange-rgb: 255, 141, 40;
-  --color-yellow-rgb: 255, 204, 0;
-  --color-green-rgb: 52, 199, 89;
-  --color-cyan-rgb: 0, 192, 232;
-  --color-blue-rgb: 0, 136, 255;
-  --color-purple-rgb: 203, 48, 224;
-  --color-pink-rgb: 255, 45, 85;
+  --color-red-rgb: var(--rp-rgb-love);
+  --color-orange-rgb: var(--rp-rgb-rose);
+  --color-yellow-rgb: var(--rp-rgb-gold);
+  --color-green-rgb: var(--rp-rgb-pine);
+  --color-cyan-rgb: var(--rp-rgb-foam);
+  --color-blue-rgb: var(--rp-rgb-pine);
+  --color-purple-rgb: var(--rp-rgb-iris);
+  --color-pink-rgb: var(--rp-rgb-rose);
 
-  --color-red: #ff383c;
-  --color-orange: #ff8d28;
-  --color-yellow: #ffcc00;
-  --color-green: #34c759;
-  --color-cyan: #00c0e8;
-  --color-blue: #0088ff;
-  --color-purple: #cb30e0;
-  --color-pink: #ff2d55;
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
 
   &:not(.is-mobile) {
     --colorist-c-light: 0;
@@ -245,23 +245,23 @@ body:is(.mod-macos, .adaptive-mode-off).theme-dark {
   --colorist-l-dark: 1;
   --colorist-h-dark: 285;
 
-  --color-red-rgb: 255, 66, 69;
-  --color-orange-rgb: 255, 146, 48;
-  --color-yellow-rgb: 255, 214, 0;
-  --color-green-rgb: 48, 209, 88;
-  --color-cyan-rgb: 60, 211, 254;
-  --color-blue-rgb: 0, 145, 255;
-  --color-purple-rgb: 107, 52, 242;
-  --color-pink-rgb: 255, 55, 95;
+  --color-red-rgb: var(--rp-rgb-love);
+  --color-orange-rgb: var(--rp-rgb-rose);
+  --color-yellow-rgb: var(--rp-rgb-gold);
+  --color-green-rgb: var(--rp-rgb-pine);
+  --color-cyan-rgb: var(--rp-rgb-foam);
+  --color-blue-rgb: var(--rp-rgb-pine);
+  --color-purple-rgb: var(--rp-rgb-iris);
+  --color-pink-rgb: var(--rp-rgb-rose);
 
-  --color-red: #ff4245;
-  --color-orange: #ff9230;
-  --color-yellow: #ffd600;
-  --color-green: #30d158;
-  --color-cyan: #3cd3fe;
-  --color-blue: #0091ff;
-  --color-purple: #6b34f2;
-  --color-pink: #ff375f;
+  --color-red: var(--rp-love);
+  --color-orange: var(--rp-rose);
+  --color-yellow: var(--rp-gold);
+  --color-green: var(--rp-pine);
+  --color-cyan: var(--rp-foam);
+  --color-blue: var(--rp-pine);
+  --color-purple: var(--rp-iris);
+  --color-pink: var(--rp-rose);
 
   &:not(.is-mobile) {
     --colorist-c-dark: 0;
